@@ -72,7 +72,7 @@ class CheckFootnotesCommand(sublime_plugin.TextCommand):
 			fn_match = fn_textvalue.search(all_buffer)
 			if fn_match:
 				## row and column of the matching footnote text.
-				fntext_rowcol = self.view.rowcol(fn_match.start())
+				fntext_rowcol = self.view.rowcol(fn_match.start(1))
 				fntext_line = fntext_rowcol[0]+1 # it's zero-based!
 				fntext_col = fntext_rowcol[1]+1 # it's zero-based!
 				# all the footnote except the leading space and trailing newline
@@ -107,7 +107,7 @@ class CheckFootnotesCommand(sublime_plugin.TextCommand):
 			notetext = m.group(2)
 			alltext = m.group(1)
 			## row and column of the footnote text
-			rowcol = self.view.rowcol(m.start())
+			rowcol = self.view.rowcol(m.start(1))
 			line = rowcol[0]+1 # it's zero-based!
 			col = rowcol[1]+1 # it's zero-based!
 			if grp in matched_fn: 
